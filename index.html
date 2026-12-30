@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- connect-src has no https: RPC host on purpose: the direct path is closed by the browser itself. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' wss: https://validator.nymtech.net https://api.ipify.org https://icanhazip.com https://checkip.amazonaws.com; img-src 'self' data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>MixRead - read BNB Chain without showing your IP</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div class="brand">
+          <span class="dot"></span>
+          <h1>MixRead</h1>
+        </div>
+        <p class="tag">Read BNB Chain without showing your IP. Every request leaves through the Nym mixnet.</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>Read an address</h2>
+        <div class="row">
+          <label class="field grow">
+            <span>BSC address</span>
+            <input id="address" spellcheck="false" value="0x8894E0a0c962CB723c1976a4421c95949bE2D4E3" />
+          </label>
+          <label class="field grow">
+            <span>BEP-20 token (optional)</span>
+            <input id="token" spellcheck="false" value="0x55d398326f99059fF775485246999027B3197955" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="read" class="primary">Read privately</button>
+          <button id="ipcheck">Compare my IP</button>
+          <button id="bypass">Try a direct request</button>
+          <span id="status" class="status">idle</span>
+        </div>
+      </section>
+
+      <section class="grid" id="results">
+        <div class="card stat"><span>Latest block</span><strong id="block">-</strong></div>
+        <div class="card stat"><span>Gas price</span><strong id="gas">-</strong></div>
+        <div class="card stat"><span>BNB balance</span><strong id="bnb">-</strong></div>
+        <div class="card stat"><span>Token balance</span><strong id="tok">-</strong></div>
+      </section>
+
+      <section class="card">
+        <h2>Privacy proof</h2>
+        <p class="muted">
+          The echo service below answers the same question twice: once through the mixnet and once straight
+          from this browser. Different addresses mean the request did not leave from your IP.
+        </p>
+        <div class="grid">
+          <div class="stat"><span>Source IP through the mixnet</span><strong id="ipmix">-</strong></div>
+          <div class="stat"><span>Source IP direct</span><strong id="ipdirect">-</strong></div>
+        </div>
+        <p id="ipverdict" class="verdict"></p>
+      </section>
+
+      <section class="card">
+        <h2>Routing log</h2>
+        <table class="log">
+          <thead>
+            <tr><th>Flow</th><th>Route</th><th>Time</th><th>Result</th></tr>
+          </thead>
+          <tbody id="log"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Routing report</h2>
+        <p class="muted">Copy this into your own review, or run <code>npm run report</code> for the measured Node version.</p>
+        <pre id="report" class="report">Run a read and an IP comparison, then copy the report.</pre>
+        <button id="copy">Copy report</button>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span>No accounts, no keys, no wallet. Public BNB Chain RPC, routed through the Nym mixnet.</span>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 900 });
+page.on('console', (m) => console.log('[console]', m.text().slice(0, 200)));
+page.on('pageerror', (e) => console.log('[pageerror]', e.message.slice(0, 200)));
+const t0 = Date.now();
+await page.goto('http://127.0.0.1:4173/', { waitUntil: 'load', timeout: 40000 });
+console.log('loaded in', Date.now() - t0, 'ms');
+console.log('status:', await page.$eval('#status', (e) => e.textContent));
+await page.screenshot({ path: 'shots/00-load.png' });
+await browser.close();

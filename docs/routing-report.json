@@ -1,0 +1,74 @@
+{
+  "generated": "2026-12-30T01:45:02.884Z",
+  "node": "v22.24.0",
+  "rpc": "https://bsc-dataseed.bnbchain.org",
+  "tunnelSetupMs": 7014,
+  "sourceIp": {
+    "mixnet": "128.127.180.251",
+    "direct": "35.85.222.219",
+    "echo": "https://api.ipify.org"
+  },
+  "bypass": {
+    "appPhaseSockets": 0,
+    "sockets": [
+      {
+        "phase": "setup",
+        "address": "unknown",
+        "port": 0
+      },
+      {
+        "phase": "setup",
+        "address": "unknown",
+        "port": 0
+      },
+      {
+        "phase": "setup",
+        "address": "unknown",
+        "port": 0
+      },
+      {
+        "phase": "setup",
+        "address": "unknown",
+        "port": 0
+      },
+      {
+        "phase": "setup",
+        "address": "unknown",
+        "port": 0
+      },
+      {
+        "phase": "baseline",
+        "address": "unknown",
+        "port": 0
+      },
+      {
+        "phase": "baseline",
+        "address": "unknown",
+        "port": 0
+      }
+    ]
+  },
+  "latency": [
+    {
+      "flow": "eth_blockNumber",
+      "mixnet": 640,
+      "direct": 71
+    },
+    {
+      "flow": "eth_gasPrice",
+      "mixnet": 553,
+      "direct": 65
+    },
+    {
+      "flow": "eth_getBalance",
+      "mixnet": 509,
+      "direct": 69
+    },
+    {
+      "flow": "eth_call balanceOf",
+      "mixnet": 905,
+      "direct": 69
+    }
+  ],
+  "runs": 3
+}

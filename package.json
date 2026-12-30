@@ -1,0 +1,21 @@
+{
+  "name": "mixread",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read BNB Chain without showing your IP: BSC reads routed through the Nym mixnet, with a live routing report.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "report": "node scripts/routing-report.mjs"
+  },
+  "dependencies": {
+    "@nymproject/mix-fetch": "^3.1.2"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "vite": "^6.0.0"
+  }
+}
